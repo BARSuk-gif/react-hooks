@@ -20,7 +20,10 @@ function App() {
         />
       </div>
       <div>
-        <Details info={selectedUser} />
+        <Details 
+          key={selectedUser?.id ?? 'empty'}
+          info={selectedUser} 
+        />
       </div>
     </div>
   )

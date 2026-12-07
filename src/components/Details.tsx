@@ -11,20 +11,13 @@ export default function Details({ info }: DetailsProps): JSX.Element {
 	const [error, setError] = useState('');
 
 	useEffect(() => {
-		// Если ничего не выбрано — сбрасываем состояние, ничего не грузим
-		if (!info) {
-			setUserInfo(null);
-			setError('');
-			setIsLoading(false);
-			return;
-		}
+		if (!info) return;
 
 		let ignore = false;
 
 		const loadInfoUser = async () => {
 			setIsLoading(true);
 			setError('');
-			setUserInfo(null);
 
 			try {
 				const base = import.meta.env.VITE_USER_INFO;
@@ -53,7 +46,7 @@ export default function Details({ info }: DetailsProps): JSX.Element {
 		return () => {
 			ignore = true;
 		}
-	}, [info?.id])
+	}, [info])
 
 	// Пустое окно, пока пользователь не выбран
 	if (!info) return <div className="info" />;
